@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class Tutorial : MonoBehaviour
 {
@@ -16,7 +17,8 @@ public class Tutorial : MonoBehaviour
     [Header("Tutorial Lists (Drag Disabled Objects in Order)")]
     public List<GameObject> textObjects = new List<GameObject>();
     public List<GameObject> portraitObjects = new List<GameObject>();
-    public PlayerInput playerInput;
+
+    [Header("Input Prompts")]
     public GameObject controllerInputPrompt;
     public GameObject keyboardInputPrompt;
 
@@ -24,6 +26,7 @@ public class Tutorial : MonoBehaviour
     private int totalSteps = 0;
     private bool isTutorialActive = false;
     private bool isAnimating = false;
+    private bool isUsingGamepad = false;
 
     private Vector3 smallStampScale;
 
@@ -34,7 +37,10 @@ public class Tutorial : MonoBehaviour
 
     void StartTutorial()
     {
-        updateInputPrompts();
+        // Show controller prompts by default if a gamepad is connected, otherwise keyboard
+        isUsingGamepad = Gamepad.current != null;
+        UpdatePromptVisuals();
+
         totalSteps = Mathf.Max(textObjects.Count, portraitObjects.Count);
 
         if (totalSteps == 0)
@@ -43,7 +49,7 @@ public class Tutorial : MonoBehaviour
             return;
         }
 
-        //  Hide ALL text and ALL portraits at the very start
+        // Hide ALL text and ALL portraits at the very start
         foreach (GameObject txt in textObjects)
         {
             if (txt != null) txt.SetActive(false);
@@ -72,27 +78,18 @@ public class Tutorial : MonoBehaviour
     {
         isAnimating = true;
 
-        //  Grab ONLY the first portrait (Element 0 in Portrait Objects)
         GameObject firstPortrait = GetFirstObject(portraitObjects);
 
         if (firstPortrait != null)
         {
             RectTransform firstStampRect = firstPortrait.GetComponent<RectTransform>();
-
-            // Record its small resting scale in the corner
             smallStampScale = firstStampRect.localScale;
-
-            // Show ONLY the small stamp (all text is still hidden)
             firstPortrait.SetActive(true);
 
-            // Wait one frame so scene-loading lag doesn't skip the animation
             yield return null;
-
-            //  Enlarge the stamp smoothly in place
             yield return StartCoroutine(AnimateStampScale(firstStampRect, smallStampScale, enlargedScale, animDuration));
         }
 
-        
         GameObject firstText = GetFirstObject(textObjects);
         if (firstText != null)
         {
@@ -105,11 +102,69 @@ public class Tutorial : MonoBehaviour
 
     void Update()
     {
+        // Always listen for device switching (even during the intro stamp animation)
+        DetectActiveInputDevice();
+
         if (!isTutorialActive || isAnimating) return;
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        bool clickedMouse = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        bool pressedGamepad = Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame;
+
+        if (clickedMouse || pressedGamepad)
         {
             AdvanceTutorial();
+        }
+    }
+
+    void DetectActiveInputDevice()
+    {
+        // 1. Check if any gamepad button was pressed or left stick moved
+        if (Gamepad.current != null)
+        {
+            bool stickMoved = Gamepad.current.leftStick.ReadValue().sqrMagnitude > 0.04f;
+            bool buttonPressed = false;
+
+            foreach (InputControl control in Gamepad.current.allControls)
+            {
+                if (control is ButtonControl button && button.wasPressedThisFrame)
+                {
+                    buttonPressed = true;
+                    break;
+                }
+            }
+
+            if ((stickMoved || buttonPressed) && !isUsingGamepad)
+            {
+                isUsingGamepad = true;
+                UpdatePromptVisuals();
+                return;
+            }
+        }
+
+        // 2. Check if any keyboard key was pressed or mouse clicked/moved
+        bool keyboardPressed = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
+        bool mouseUsed = Mouse.current != null &&
+            (Mouse.current.leftButton.wasPressedThisFrame ||
+             Mouse.current.rightButton.wasPressedThisFrame ||
+             Mouse.current.delta.ReadValue().sqrMagnitude > 4f);
+
+        if ((keyboardPressed || mouseUsed) && isUsingGamepad)
+        {
+            isUsingGamepad = false;
+            UpdatePromptVisuals();
+        }
+    }
+
+    void UpdatePromptVisuals()
+    {
+        if (controllerInputPrompt != null)
+        {
+            controllerInputPrompt.SetActive(isUsingGamepad);
+        }
+
+        if (keyboardInputPrompt != null)
+        {
+            keyboardInputPrompt.SetActive(!isUsingGamepad);
         }
     }
 
@@ -133,7 +188,6 @@ public class Tutorial : MonoBehaviour
         isTutorialActive = false;
         isAnimating = true;
 
-        // Grab the last portrait in Portrait Objects
         GameObject lastPortrait = GetLastObject(portraitObjects);
 
         if (lastPortrait != null)
@@ -142,8 +196,6 @@ public class Tutorial : MonoBehaviour
             lastPortrait.SetActive(true);
 
             Vector3 startScale = lastStampRect.localScale;
-
-            // Shrink back down to the small stamp scale in the corner
             yield return StartCoroutine(AnimateStampScale(lastStampRect, startScale, smallStampScale, animDuration));
         }
 
@@ -201,13 +253,6 @@ public class Tutorial : MonoBehaviour
         {
             portraitObjects[index].SetActive(isActive);
         }
-    }
-
-    public void updateInputPrompts()
-    {
-        bool isController = playerInput.currentControlScheme == "Gamepad";
-        controllerInputPrompt.SetActive(isController);
-        keyboardInputPrompt.SetActive(!isController);
     }
 
     void EndTutorial()
