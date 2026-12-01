@@ -56,6 +56,8 @@ public class DogMovement : MonoBehaviour
     private float pepperTimer, pepperMult;
     private float boneTimer, boneScale;
     public bool hasPackage = false;
+    public AudioSource audioSource;
+    public AudioClip DogEating;
 
     public float currentSpeed;
     private float targetTurn;
@@ -838,6 +840,10 @@ public class DogMovement : MonoBehaviour
         float duration,
         float multi)
     {
+        if(audioSource != null && DogEating != null)
+            {
+                audioSource.PlayOneShot(DogEating);
+            }
         pepperTimer = duration;
         pepperMult = multi;
     }
