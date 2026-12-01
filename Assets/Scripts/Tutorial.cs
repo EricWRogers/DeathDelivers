@@ -21,6 +21,7 @@ public class Tutorial : MonoBehaviour
     [Header("Input Prompts")]
     public GameObject controllerInputPrompt;
     public GameObject keyboardInputPrompt;
+    public AudioSource MainMusic;
 
     private int currentIndex = 0;
     private int totalSteps = 0;
@@ -260,5 +261,6 @@ public class Tutorial : MonoBehaviour
         tutorialCanvas.SetActive(false);
         mainUICanvas.SetActive(true);
         Time.timeScale = 1f;
+        MainMusic.Play();
     }
 }
