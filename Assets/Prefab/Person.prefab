@@ -5141,7 +5141,7 @@ MonoBehaviour:
   state: 0
   soulValue: 1
   speed: 2
-  scaredSpeed: 6
+  scaredSpeed: 4
   directionChangeTime: 2
   sidewalkCheckDistance: 1.5
   wallCheckDistance: 1
