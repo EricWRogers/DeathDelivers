@@ -1,16 +1,34 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TutorialInputSwitcher : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Input Reference")]
+    public PlayerInput playerInput;
+
+    [Header("Prompt Groups")]
+    public GameObject keyboardPromptsGroup;
+    public GameObject gamepadPromptsGroup;
+
     void Start()
     {
-        
+        OnControlsChanged();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnControlsChanged()
     {
-        
+        if (playerInput == null) return;
+
+        bool isGamepad = playerInput.currentControlScheme == "Gamepad";
+
+        if (gamepadPromptsGroup != null)
+        {
+            gamepadPromptsGroup.SetActive(isGamepad);
+        }
+
+        if (keyboardPromptsGroup != null)
+        {
+            keyboardPromptsGroup.SetActive(!isGamepad);
+        }
     }
 }
