@@ -32,6 +32,8 @@ public class CarNPCMove : MonoBehaviour
     public float warnedDist = 20f;
     public float scaredTurnAmount = 20f;
     public float chaosTurningAmount = 0.9f;
+    public AudioSource audioSource;
+    public AudioClip[] HonkingSound;
     public int carValue = 2;
 
     private bool isScared;
@@ -73,6 +75,7 @@ public class CarNPCMove : MonoBehaviour
 
         if (isScared)
         {
+            audioSource.PlayOneShot(HonkingSound[Random.Range(0, HonkingSound.Length)]);
             ScaredDriving(dt);
             return;
         }

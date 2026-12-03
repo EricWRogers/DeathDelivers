@@ -5,7 +5,7 @@ using TMPro;
 public class Timer : MonoBehaviour
 {
     public float maxTime = 10f;
-    private float timeRemaining;
+    public float timeRemaining;
 
     [Header("UI Elements")]
     public TMP_Text timerText;

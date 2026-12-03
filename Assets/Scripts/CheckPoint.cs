@@ -41,24 +41,35 @@ public class CheckPoint : MonoBehaviour
     }
     public void DeliverPackage(Collider other)
     {
+        if (HasBeenActivated)
+        {
+            return;
+        }
+        //Timer timer = other.GetComponent<Timer>();
         DogMovement dog = other.GetComponentInParent<DogMovement>();
         if(dog.hasPackage)
-        {
+        {   
+            
             dog.SetHasPackage(false);
             HasBeenActivated = true;
+            //timer.timeRemaining += 30f;
             for(int i = 0; i < transform.childCount; i++)
             {
                 Checkpoint[i] = transform.GetChild(i).gameObject;
                 Checkpoint[i].SetActive(true);
+                
             }
+
 
             checkPointCount++;
             SelectRandCheckPoint();
         }
+      
         
     }
     private void SelectRandCheckPoint()
     {
+        
         CheckPoint[] checkpoints = FindObjectsByType<CheckPoint>(FindObjectsSortMode.None);
         int candidateCount = 0;
         foreach(CheckPoint checkpoint in checkpoints)

@@ -56,8 +56,11 @@ public class DogMovement : MonoBehaviour
     private float pepperTimer, pepperMult;
     private float boneTimer, boneScale;
     public bool hasPackage = false;
+    [SerializeField] private GameObject package;
     public AudioSource audioSource;
     public AudioClip DogEating;
+    public AudioClip SprintSFX;
+
 
     public float currentSpeed;
     private float targetTurn;
@@ -861,5 +864,6 @@ public class DogMovement : MonoBehaviour
     public void SetHasPackage(bool hasPackage)
     {
         this.hasPackage = hasPackage;
+        //package.SetActive(hasPackage);
     }
 }
