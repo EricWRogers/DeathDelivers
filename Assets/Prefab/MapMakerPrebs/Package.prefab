@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9201896658507014183}
   - component: {fileID: 1709586879280700258}
   - component: {fileID: 5596968258187160963}
+  - component: {fileID: 5935643791856632821}
   m_Layer: 0
   m_Name: Package
   m_TagString: Untagged
@@ -130,6 +131,22 @@ MonoBehaviour:
   bobbingSpeed: 0.5
   bobbingHeight: 0.25
   startY: 0
+--- !u!114 &5935643791856632821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046245997273082346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1aecfc2807f68b4e87cd53997398db5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  maxTime: 10
+  timeRemaining: 0
+  timerText: {fileID: 0}
+  maskContainer: {fileID: 0}
 --- !u!1 &8146275092390761366
 GameObject:
   m_ObjectHideFlags: 0
