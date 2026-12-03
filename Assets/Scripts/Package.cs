@@ -8,6 +8,8 @@ public class Package : MonoBehaviour
     public float bobbingSpeed = 0.5f;
     public float bobbingHeight = 0.25f;
     public float startY;
+
+    private bool hasPickedUp;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,7 +28,8 @@ public class Package : MonoBehaviour
         private void OnTriggerEnter(Collider other){
         
         DogMovement dog = other.GetComponentInParent<DogMovement>();
-        if(dog != null){
+        if(dog != null && !dog.hasPackage && !hasPickedUp){
+            hasPickedUp = true;
             dog.SetHasPackage(true);
             Destroy(gameObject);
 
