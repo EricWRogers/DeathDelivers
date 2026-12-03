@@ -1,11 +1,13 @@
 using UnityEngine;
-using stroke = UnityEngine.UI; // Using standard UI for RawImage
+using UnityEngine.UI;
 using TMPro;
 
 public class Timer : MonoBehaviour
 {
     public float maxTime = 10f;
+    public float timeBonusPerCheckpoint = 10f; // Adjustable in the Inspector
     private float timeRemaining;
+    private int lastCheckPointCount = 0;
 
     [Header("UI Elements")]
     public TMP_Text timerText;
@@ -17,6 +19,7 @@ public class Timer : MonoBehaviour
     void Start()
     {
         timeRemaining = maxTime;
+        lastCheckPointCount = CheckPoint.checkPointCount;
 
         // Remember the original maximum height of the mask container
         if (maskContainer != null)
@@ -27,6 +30,14 @@ public class Timer : MonoBehaviour
 
     void Update()
     {
+        // Check if a new checkpoint was reached
+        if (CheckPoint.checkPointCount > lastCheckPointCount)
+        {
+            int checkpointsGained = CheckPoint.checkPointCount - lastCheckPointCount;
+            AddTime(timeBonusPerCheckpoint * checkpointsGained);
+            lastCheckPointCount = CheckPoint.checkPointCount;
+        }
+
         if (timeRemaining > 0)
         {
             timeRemaining -= Time.deltaTime;
@@ -38,8 +49,8 @@ public class Timer : MonoBehaviour
             // 2. Update Raw Image Mask Height
             if (maskContainer != null)
             {
-                // Calculate the percentage of time left (0.0 to 1.0)
-                float timePercentage = timeRemaining / maxTime;
+                // Clamp01 prevents the mask from stretching taller than maxHeight if bonus time exceeds maxTime
+                float timePercentage = Mathf.Clamp01(timeRemaining / maxTime);
 
                 // Adjust the height of the masking container dynamically
                 maskContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maxHeight * timePercentage);
@@ -52,4 +63,10 @@ public class Timer : MonoBehaviour
             if (maskContainer != null) maskContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 0);
         }
     }
+
+    public void AddTime(float extraTime)
+    {
+        timeRemaining += extraTime;
+    }
 }
+
