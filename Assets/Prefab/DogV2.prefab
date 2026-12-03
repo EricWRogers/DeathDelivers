@@ -186,6 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DogCameraMovement
   dogMovement: {fileID: 1202569380718555690}
   cameraConnect: {fileID: 7846369558678536826}
+  playerCamera: {fileID: 0}
   positionSmoothness: 99
   positionOffset: {x: 0, y: 0, z: 0}
   cameraTurnAmount: 5
@@ -193,6 +194,12 @@ MonoBehaviour:
   cameraSmoothness: 8
   driftCameraTurnAmount: -40
   flipCameraSmoothness: 20
+  collisionRadius: 0.25
+  collisionPadding: 0.1
+  collisionSmoothness: 12
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &6860203620349868901
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,6 +363,7 @@ GameObject:
   - component: {fileID: 8703144017467393679}
   - component: {fileID: 4467551206277432516}
   - component: {fileID: 2363916355229680239}
+  - component: {fileID: 8780952888848268755}
   m_Layer: 0
   m_Name: TheCarTestCube
   m_TagString: Player
@@ -484,7 +492,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   groundAngleLerpSpeed: 15
-  driftAngle: 40
+  driftForwardMultiplier: 0.9
+  driftSideMultiplier: 0.35
   maxAirTurnAngle: 75
   airTurnSmoothness: 3
   airUprightSmoothness: 25
@@ -493,6 +502,10 @@ MonoBehaviour:
   wallCheckDistance: 0.1
   wallSlideIterations: 3
   hasPackage: 0
+  audioSource: {fileID: 0}
+  DogEating: {fileID: 0}
+  SprintSFX: {fileID: 0}
+  currentSpeed: 0
 --- !u!65 &1622661340839009273
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -566,6 +579,8 @@ MonoBehaviour:
   timer: {fileID: 0}
   playerMovement: {fileID: 0}
   player: {fileID: 0}
+  hitDistance: 2
+  gameOverPanel: {fileID: 0}
   isEnemy: 0
 --- !u!114 &2363916355229680239
 MonoBehaviour:
@@ -592,7 +607,25 @@ MonoBehaviour:
   timer: {fileID: 0}
   playerMovement: {fileID: 0}
   player: {fileID: 0}
+  hitDistance: 2
+  gameOverPanel: {fileID: 0}
   isEnemy: 0
+--- !u!114 &8780952888848268755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8391964171683974963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1aecfc2807f68b4e87cd53997398db5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  maxTime: 10
+  timeRemaining: 0
+  timerText: {fileID: 0}
+  maskContainer: {fileID: 0}
 --- !u!1001 &168193608666941200
 PrefabInstance:
   m_ObjectHideFlags: 0

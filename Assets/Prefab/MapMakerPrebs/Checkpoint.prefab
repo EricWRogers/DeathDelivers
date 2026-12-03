@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 1815712676309758014}
   - component: {fileID: 6887185680719843974}
   - component: {fileID: 963987381454555384}
+  - component: {fileID: 8264764805261051714}
   m_Layer: 0
   m_Name: Flag
   m_TagString: Untagged
@@ -337,6 +338,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8264764805261051714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4968706940764175866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1aecfc2807f68b4e87cd53997398db5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  maxTime: 10
+  timeRemaining: 0
+  timerText: {fileID: 0}
+  maskContainer: {fileID: 0}
 --- !u!1 &7418591387214220735
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,6 +480,7 @@ GameObject:
   - component: {fileID: 4890711698712476650}
   - component: {fileID: 1556846683901765441}
   - component: {fileID: 4805437678270869068}
+  - component: {fileID: 7975940650019741725}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -580,3 +598,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd148c0af2d36054aa4cdf809e52d06b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
+--- !u!114 &7975940650019741725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774893505301637372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1aecfc2807f68b4e87cd53997398db5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  maxTime: 10
+  timeRemaining: 0
+  timerText: {fileID: 0}
+  maskContainer: {fileID: 0}
