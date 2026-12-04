@@ -5791,11 +5791,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1632819739765432006, guid: 13b22ca59ada4d94897b5d38006087ed, type: 3}
       propertyPath: maxTime
-      value: 10
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 1632819739765432006, guid: 13b22ca59ada4d94897b5d38006087ed, type: 3}
       propertyPath: timeBonusPerCheckpoint
-      value: 5
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 2427715073672212261, guid: 13b22ca59ada4d94897b5d38006087ed, type: 3}
       propertyPath: m_RaycastTarget
