@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class WinsState : MonoBehaviour
@@ -16,6 +17,11 @@ public class WinsState : MonoBehaviour
     public Vector3 enlargedScale = new Vector3(17.78f, 11.78f, 10.67f);
     public float animDuration = 0.5f;
 
+    [Header("Paper & Portrait Burn Animation")]
+    public Graphic paperImage;        // Drag your 'Card' RawImage/Image here
+    public float burnDuration = 1.2f; // How long it takes for the card & portrait to burn away
+    private Material paperBurnInstance;
+
     [Header("Win Dialogue Lists (Drag Disabled Objects in Order)")]
     public List<GameObject> textObjects = new List<GameObject>();
     public List<GameObject> portraitObjects = new List<GameObject>();
@@ -28,15 +34,23 @@ public class WinsState : MonoBehaviour
     private bool isWinActive = false;
     private bool isAnimating = false;
     private bool hasWon = false;
+    public AudioSource MainMusic;
 
     private Vector3 smallStampScale;
     private bool hasSavedInitialScale = false;
 
     void Start()
     {
-        // Ensure time is running normally when the level starts or restarts
         Time.timeScale = 1f;
         CheckPoint.checkPointCount = 0;
+
+        // Create a temporary instance of the burn material so it starts unburned (0)
+        if (paperImage != null && paperImage.material != null)
+        {
+            paperBurnInstance = Instantiate(paperImage.material);
+            paperImage.material = paperBurnInstance;
+            paperBurnInstance.SetFloat("_BurnAmount", 0f);
+        }
 
         if (winCanvas != null)
         {
@@ -62,8 +76,8 @@ public class WinsState : MonoBehaviour
         if (hasWon) return;
         hasWon = true;
         isWinActive = true;
+        MainMusic.Stop();
 
-        // Pause the game in the background (movement, physics, and timers stop)
         Time.timeScale = 0f;
 
         if (mainUIPanel != null) mainUIPanel.SetActive(false);
@@ -121,21 +135,18 @@ public class WinsState : MonoBehaviour
             RectTransform stampRect = currentPortrait.GetComponent<RectTransform>();
             currentPortrait.SetActive(true);
 
-            // Save the true small scale ONLY ONCE on the very first portrait
             if (!hasSavedInitialScale)
             {
                 smallStampScale = stampRect.localScale;
                 hasSavedInitialScale = true;
             }
 
-            // Only play the grow animation on the first step
             if (index == 0)
             {
                 StartCoroutine(PlayStepGrowAnimation(stampRect));
             }
             else
             {
-                // Keep subsequent portraits at the enlarged scale while talking
                 stampRect.localScale = enlargedScale;
             }
         }
@@ -154,18 +165,65 @@ public class WinsState : MonoBehaviour
         isAnimating = true;
 
         GameObject lastPortrait = GetLastObject(portraitObjects);
+        Material portraitBurnInstance = null;
 
         if (lastPortrait != null)
         {
             RectTransform lastStampRect = lastPortrait.GetComponent<RectTransform>();
             lastPortrait.SetActive(true);
 
+            // Apply the same burn shader material to the portrait so it burns with the card
+            Graphic portraitGraphic = lastPortrait.GetComponent<Graphic>();
+            if (portraitGraphic != null && paperBurnInstance != null)
+            {
+                portraitBurnInstance = Instantiate(paperBurnInstance);
+                portraitGraphic.material = portraitBurnInstance;
+                portraitBurnInstance.SetFloat("_BurnAmount", 0f);
+            }
+
+            // Shrink the portrait back down first
             Vector3 startScale = lastStampRect.localScale;
             yield return StartCoroutine(AnimateStampScale(lastStampRect, startScale, smallStampScale, animDuration));
         }
 
+        // Now burn both the Card and the Portrait away together
+        if (paperBurnInstance != null)
+        {
+            yield return StartCoroutine(BurnPaperAndPortraitCoroutine(portraitBurnInstance, lastPortrait));
+        }
+        else if (lastPortrait != null)
+        {
+            lastPortrait.SetActive(false);
+        }
+
         isAnimating = false;
         EndWinDialogue();
+    }
+
+    IEnumerator BurnPaperAndPortraitCoroutine(Material portraitMat, GameObject lastPortrait)
+    {
+        float elapsed = 0f;
+        while (elapsed < burnDuration)
+        {
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            elapsed += dt;
+
+            float progress = Mathf.Clamp01(elapsed / burnDuration);
+            paperBurnInstance.SetFloat("_BurnAmount", progress);
+
+            if (portraitMat != null)
+            {
+                portraitMat.SetFloat("_BurnAmount", progress);
+            }
+
+            yield return null;
+        }
+
+        paperBurnInstance.SetFloat("_BurnAmount", 1f);
+        if (portraitMat != null) portraitMat.SetFloat("_BurnAmount", 1f);
+
+        if (paperImage != null) paperImage.gameObject.SetActive(false);
+        if (lastPortrait != null) lastPortrait.SetActive(false);
     }
 
     IEnumerator AnimateStampScale(RectTransform target, Vector3 startScale, Vector3 endScale, float duration)

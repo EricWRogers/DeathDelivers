@@ -5,7 +5,7 @@ using TMPro;
 public class Timer : MonoBehaviour
 {
     public float maxTime = 10f;
-    public float timeBonusPerCheckpoint = 10f; // Adjustable in the Inspector
+    public float timeBonusPerCheckpoint = 5f; // Adjustable in the Inspector
     private float timeRemaining;
     private int lastCheckPointCount = 0;
 
