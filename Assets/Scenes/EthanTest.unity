@@ -17430,16 +17430,16 @@ RectTransform:
   m_GameObject: {fileID: 2016048267}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 13.368201, y: 13.368201, z: 13.368201}
+  m_LocalScale: {x: 15.412495, y: 11.296832, z: 11.296832}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1504435472}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -443, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -28}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2016048269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17453,14 +17453,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2830189, g: 0.24964403, b: 0.24964403, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 1ef068875bc36d0409ba9fc2322d6eb1, type: 3}
+  m_Texture: {fileID: 2800000, guid: 8fa0a9ae7777fb148a6001eedd29eda1, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
