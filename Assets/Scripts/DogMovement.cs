@@ -60,6 +60,12 @@ public class DogMovement : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip DogEating;
     public AudioClip SprintSFX;
+    [Header("Animations")]
+    public float walkAnimationSpeed = 2f;
+    public float runAnimationSpeed = 5f;
+    public Animator animator;
+
+    private string currentAnimation;
 
 
     public float currentSpeed;
@@ -107,6 +113,7 @@ public class DogMovement : MonoBehaviour
 
         UpdateGround();
         GroundStateChange();
+        UpdateAnimation();
 
         UpdatePowerups(dt);
         HandleDrift();
@@ -120,6 +127,39 @@ public class DogMovement : MonoBehaviour
             AirUpright(dt);
     }
 
+    void UpdateAnimation()
+    {
+        if (animator == null) return;
+
+        string targetAnimation;
+
+        if (Mathf.Abs(currentSpeed) < 0.1f)
+            targetAnimation = "Idle";
+        else if (Mathf.Abs(currentSpeed) < walkAnimationSpeed)
+            targetAnimation = "Walking";
+        else
+            targetAnimation = "Running";
+
+        if (currentSpeed < 0.1f)
+            targetAnimation = "Idle";
+        else if (currentSpeed < runAnimationSpeed)
+            targetAnimation = "Walking";
+        else
+            targetAnimation = "Running";
+
+        if (currentAnimation != targetAnimation)
+        {
+            currentAnimation = targetAnimation;
+            animator.Play(targetAnimation);
+        }
+    }
+
+    public void ChangeAnimation(string animationName)
+    {
+        if (animator == null) return;
+
+        animator.Play(animationName);
+    }
 
     void HandleDrift()
     {
@@ -164,6 +204,15 @@ public class DogMovement : MonoBehaviour
 
         if (Mathf.Abs(input) < 0.1f)
             return;
+
+        if (input == -1f)
+        {
+            ChangeAnimation("LeftDrift");
+        }
+        if (input == 1f)
+        {
+            ChangeAnimation("RightDrift");
+        }
 
         // Capture the original forward direction when the drift begins.
         if (!wasDrifting)

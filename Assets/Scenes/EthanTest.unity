@@ -11471,6 +11471,18 @@ PrefabInstance:
       propertyPath: collisionLayers.m_Bits
       value: 127
       objectReference: {fileID: 0}
+    - target: {fileID: 1202569380718555690, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 48891468}
+    - target: {fileID: 1202569380718555690, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
+      propertyPath: runAnimationSpeed
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1202569380718555690, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
+      propertyPath: walkAnimationSpeed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2506007820781133432, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 422.57
