@@ -11599,6 +11599,10 @@ PrefabInstance:
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 1399667635}
+    - target: {fileID: 5472499955499244612, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9b030629f442fa7448bad02d89e8c28e, type: 2}
     - target: {fileID: 5482781688711276952, guid: 261139e581d272c4eb1548fecc11e25b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
