@@ -113,7 +113,8 @@ public class DogMovement : MonoBehaviour
 
         UpdateGround();
         GroundStateChange();
-        UpdateAnimation();
+        if (!drifting)
+            UpdateAnimation();
 
         UpdatePowerups(dt);
         HandleDrift();
@@ -133,13 +134,6 @@ public class DogMovement : MonoBehaviour
 
         string targetAnimation;
 
-        if (Mathf.Abs(currentSpeed) < 0.1f)
-            targetAnimation = "Idle";
-        else if (Mathf.Abs(currentSpeed) < walkAnimationSpeed)
-            targetAnimation = "Walking";
-        else
-            targetAnimation = "Running";
-
         if (currentSpeed < 0.1f)
             targetAnimation = "Idle";
         else if (currentSpeed < runAnimationSpeed)
@@ -147,10 +141,18 @@ public class DogMovement : MonoBehaviour
         else
             targetAnimation = "Running";
 
-        if (currentAnimation != targetAnimation)
+        ChangeAnimation(targetAnimation);
+
+        if (targetAnimation == "Idle")
         {
-            currentAnimation = targetAnimation;
-            animator.Play(targetAnimation);
+            animator.speed = 1f;
+        }
+        else
+        {
+            // Increase animation speed as movement speed increases
+            float animationSpeed = Mathf.Abs(currentSpeed) / walkAnimationSpeed;
+
+            animator.speed = Mathf.Clamp(animationSpeed, 0.5f, 2.5f);
         }
     }
 
@@ -158,7 +160,8 @@ public class DogMovement : MonoBehaviour
     {
         if (animator == null) return;
 
-        animator.Play(animationName);
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName(animationName))
+            animator.Play(animationName);
     }
 
     void HandleDrift()
