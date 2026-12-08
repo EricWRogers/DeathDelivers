@@ -60,6 +60,12 @@ public class DogMovement : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip DogEating;
     public AudioClip SprintSFX;
+    [Header("Animations")]
+    public float walkAnimationSpeed = 2f;
+    public float runAnimationSpeed = 5f;
+    public Animator animator;
+
+    private string currentAnimation;
 
 
     public float currentSpeed;
@@ -107,6 +113,8 @@ public class DogMovement : MonoBehaviour
 
         UpdateGround();
         GroundStateChange();
+        if (!drifting)
+            UpdateAnimation();
 
         UpdatePowerups(dt);
         HandleDrift();
@@ -120,6 +128,41 @@ public class DogMovement : MonoBehaviour
             AirUpright(dt);
     }
 
+    void UpdateAnimation()
+    {
+        if (animator == null) return;
+
+        string targetAnimation;
+
+        if (currentSpeed < 0.1f)
+            targetAnimation = "Idle";
+        else if (currentSpeed < runAnimationSpeed)
+            targetAnimation = "Walking";
+        else
+            targetAnimation = "Running";
+
+        ChangeAnimation(targetAnimation);
+
+        if (targetAnimation == "Idle")
+        {
+            animator.speed = 1f;
+        }
+        else
+        {
+            // Increase animation speed as movement speed increases
+            float animationSpeed = Mathf.Abs(currentSpeed) / walkAnimationSpeed;
+
+            animator.speed = Mathf.Clamp(animationSpeed, 0.5f, 2.5f);
+        }
+    }
+
+    public void ChangeAnimation(string animationName)
+    {
+        if (animator == null) return;
+
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName(animationName))
+            animator.Play(animationName);
+    }
 
     void HandleDrift()
     {
@@ -164,6 +207,15 @@ public class DogMovement : MonoBehaviour
 
         if (Mathf.Abs(input) < 0.1f)
             return;
+
+        if (input == -1f)
+        {
+            ChangeAnimation("LeftDrift");
+        }
+        if (input == 1f)
+        {
+            ChangeAnimation("RightDrift");
+        }
 
         // Capture the original forward direction when the drift begins.
         if (!wasDrifting)
