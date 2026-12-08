@@ -6,7 +6,7 @@ public class Timer : MonoBehaviour
 {
     public float maxTime = 10f;
     public float timeBonusPerCheckpoint = 5f; // Adjustable in the Inspector
-    private float timeRemaining;
+    public float timeRemaining;
     private int lastCheckPointCount = 0;
 
     [Header("UI Elements")]

@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 
 public class MegaDeath : MonoBehaviour
@@ -31,20 +31,24 @@ public class MegaDeath : MonoBehaviour
     [Header("Enemy Mode")]
     public bool isEnemy = false;
 
+    [Header("Despawn Settings")]
+    public float fadeOutDuration = 1.5f;
+
     private bool enemySpawned = false;
     private bool isDescending = false;
     private bool hasReachedPlayerPosition = false;
     private bool playerHit = false;
+    private bool isDespawning = false;
 
     private float startingHeight;
     private float targetHeight;
+    private MegaDeath spawnerReference;
 
     void Update()
     {
-        if (playerHit)
+        if (playerHit || isDespawning)
             return;
 
-        // Check whether the player's speed has reached zero.
         CheckPlayerSpeed();
 
         if (playerHit)
@@ -52,6 +56,12 @@ public class MegaDeath : MonoBehaviour
 
         if (isEnemy)
         {
+            if (timer != null && timer.timerText != null && timer.timerText.text != "Time: 0.00")
+            {
+                StartCoroutine(FadeOutAndDespawn());
+                return;
+            }
+
             if (!hasReachedPlayerPosition)
             {
                 DriftToPlayer();
@@ -143,13 +153,14 @@ public class MegaDeath : MonoBehaviour
         if (enemyScript != null)
         {
             enemyScript.isEnemy = true;
+            enemyScript.timer = timer;
             enemyScript.player = player;
             enemyScript.playerMovement = playerMovement;
             enemyScript.startingHeight = spawnPosition.y;
             enemyScript.isDescending = false;
             enemyScript.hasReachedPlayerPosition = false;
+            enemyScript.spawnerReference = this;
 
-            // Pass the game-over settings to the spawned enemy.
             enemyScript.gameOverPanel = gameOverPanel;
             enemyScript.hitDistance = hitDistance;
         }
@@ -277,5 +288,61 @@ public class MegaDeath : MonoBehaviour
                 * chaseSpeed
                 * Time.deltaTime;
         }
+    }
+
+    IEnumerator FadeOutAndDespawn()
+    {
+        isDespawning = true;
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        SpriteRenderer[] sprites = GetComponentsInChildren<SpriteRenderer>();
+
+        float elapsed = 0f;
+
+        while (elapsed < fadeOutDuration)
+        {
+            elapsed += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
+
+            foreach (Renderer r in renderers)
+            {
+                foreach (Material mat in r.materials)
+                {
+                    if (mat.HasProperty("_Color"))
+                    {
+                        Color c = mat.color;
+                        c.a = alpha;
+                        mat.color = c;
+                    }
+                    else if (mat.HasProperty("_BaseColor"))
+                    {
+                        Color c = mat.GetColor("_BaseColor");
+                        c.a = alpha;
+                        mat.SetColor("_BaseColor", c);
+                    }
+                }
+            }
+
+            foreach (SpriteRenderer sr in sprites)
+            {
+                Color c = sr.color;
+                c.a = alpha;
+                sr.color = c;
+            }
+
+            yield return null;
+        }
+
+        if (spawnerReference != null)
+        {
+            spawnerReference.OnEnemyDespawned();
+        }
+
+        Destroy(gameObject);
+    }
+
+    public void OnEnemyDespawned()
+    {
+        enemySpawned = false;
     }
 }
