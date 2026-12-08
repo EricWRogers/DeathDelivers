@@ -42,12 +42,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Noise: -61.91
+    - _Noise: 1.33
     - _NoiseScroll: 0.25
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _TextureTrans: 90.8
-    - _Transparency: -0.22
+    - _TextureTrans: -4
+    - _Transparency: -1.01
     m_Colors:
     - _Color: {r: 0.23985043, g: 0.73224026, b: 0.7433963, a: 1}
   m_BuildTextureStacks: []

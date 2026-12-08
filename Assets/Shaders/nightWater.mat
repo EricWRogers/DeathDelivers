@@ -45,10 +45,11 @@ Material:
     - _Alpha: -0.2
     - _BUILTIN_QueueControl: 0
     - _BUILTIN_QueueOffset: 0
-    - _Density: 5
+    - _Density: 77.56
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Ripple: 1.32
+    - _TextureDensity: 0.05
     - _border_boldness: 3
     m_Colors:
     - _Water: {r: 0.02082579, g: 0.7003505, b: 0.735849, a: 1}
