@@ -159,6 +159,7 @@ MonoBehaviour:
   hitDistance: 2
   gameOverPanel: {fileID: 0}
   isEnemy: 1
+  fadeOutDuration: 1.5
 --- !u!1 &6490818038399468205
 GameObject:
   m_ObjectHideFlags: 0
