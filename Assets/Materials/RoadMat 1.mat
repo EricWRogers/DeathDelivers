@@ -45,11 +45,9 @@ Material:
     - _HighColor_Power: 0
     - _Is_BlendAddToHiColor: 0
     - _QueueControl: 0
-    - _RimLight: 0
-    - _RimLight_Power: 0.1
-    - _ShadeColor_Step: 0
-    - _StencilComp: 0
-    - _Tweak_SystemShadowsLevel: 0
+    - _QueueOffset: 0
+    - _Smoothness: 0.3
+    - _reflectValue: 25
     m_Colors:
     - _BaseColor: {r: 0.2905661, g: 0.2905661, b: 0.2905661, a: 1}
     - _Color: {r: 0, g: 0, b: 0, a: 1}
